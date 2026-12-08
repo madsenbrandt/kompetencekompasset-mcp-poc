@@ -74,7 +74,7 @@ function createServer() {
 
     async () => {
       const html = await readFile(
-        path.join(__dirname, "competencies.html"),
+        path.join(__dirname, "dist", "competencies.html"),
         "utf8"
       );
 
