@@ -7,9 +7,43 @@ const app = new App({
 
 const container = document.getElementById("competencies");
 const approveButton = document.getElementById("approve");
+const rejectButton = document.getElementById("reject");
 const status = document.getElementById("status");
 
 let competencies = [];
+
+rejectButton.addEventListener("click", async () => {
+
+  approveButton.disabled = true;
+  rejectButton.disabled = true;
+
+  status.textContent = "Sender afvisningen til agenten...";
+
+  try {
+    await app.sendMessage({
+      role: "user",
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            action: "reject_competencies",
+            competencies: []
+          })
+        }
+      ]
+    });
+
+    status.textContent = "Forslagene er afvist.";
+
+  } catch (error) {
+    status.textContent = "Kunne ikke sende afvisningen.";
+
+    approveButton.disabled = false;
+    rejectButton.disabled = false;
+
+    console.error(error);
+  }
+});
 
 function showCompetencies(items) {
   competencies = items;
@@ -83,10 +117,11 @@ approveButton.addEventListener("click", async () => {
     status.textContent = "Vælg mindst én kompetence.";
     return;
   }
-
+  
   approveButton.disabled = true;
+  rejectButton.disabled = true;
+  
   status.textContent = "Sender valget til agenten...";
-
   try {
     await app.sendMessage({
       role: "user",
@@ -103,10 +138,13 @@ approveButton.addEventListener("click", async () => {
 
     status.textContent = "Valget er sendt til agenten.";
   } catch (error) {
-    status.textContent = "Kunne ikke sende valget.";
-    approveButton.disabled = false;
-    console.error(error);
-  }
+  status.textContent = "Kunne ikke sende valget.";
+
+  approveButton.disabled = false;
+  rejectButton.disabled = false;
+
+  console.error(error);
+}
 });
 
 showCompetencies([]);
