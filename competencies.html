@@ -56,7 +56,22 @@
     input[type="checkbox"] {
       accent-color: #2F7C3A;
     }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
     
+    #reject {
+      background: white;
+      color: #2F7C3A;
+      border: 1px solid #2F7C3A;
+    }
+    
+    #reject:hover {
+      background: #EAF4EC;
+    }
     #status {
       margin-top: 15px;
       color: #166534;
@@ -76,9 +91,17 @@
 
   <div id="competencies"></div>
 
-  <button id="approve" type="button">
-    Godkend valgte kompetencer
-  </button>
+  <div class="actions">
+    <button id="approve" type="button">
+      Godkend valgte kompetencer
+    </button>
+  
+    <button id="reject" type="button">
+      Ingen af forslagene passer
+    </button>
+  </div>
+
+<p id="status" role="status"></p>
 
   <p id="status" role="status"></p>
 
