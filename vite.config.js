@@ -8,6 +8,7 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    assetsInlineLimit: 1000000,
 
     rollupOptions: {
       input: resolve(process.cwd(), "competencies.html")
